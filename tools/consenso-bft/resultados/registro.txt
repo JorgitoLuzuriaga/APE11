@@ -1,0 +1,127 @@
+PARTE 1. Recuperación del escenario anterior
+Sistema: KDS (trabajo final)
+Coordinador activo: api-gateway
+URL: http://localhost:8080
+Salud: 200 {"groups":["liveness","readiness"],"status":"UP"}
+Nodos (4): api-gateway, ms-menu, ms-pedidos, ms-display-cocina
+Decisión: Aprobar transacción
+Voto honesto: SI, porque el pedido es válido.
+Regla: mayoría estricta. Con 4 votos se aprueba solo con 3 o más SI.
+
+---- f=0 ronda 1 ----
+Todos los nodos honestos votan SI
+Bizantinos: (ninguno)
+N >= 3f+1: sí (4 >= 1)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: no
+
+---- f=0 ronda 2 ----
+Todos los nodos honestos votan SI
+Bizantinos: (ninguno)
+N >= 3f+1: sí (4 >= 1)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: no
+
+---- f=0 ronda 3 ----
+Todos los nodos honestos votan SI
+Bizantinos: (ninguno)
+N >= 3f+1: sí (4 >= 1)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: no
+
+---- f=1 ronda 1 ----
+Cocina envía SI al gateway y a menú, y NO a pedidos y a sí misma
+Bizantinos: ms-display-cocina
+N >= 3f+1: sí (4 >= 4)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: no
+
+---- f=1 ronda 2 ----
+Cocina envía NO solo al coordinador y SI al resto
+Bizantinos: ms-display-cocina
+N >= 3f+1: sí (4 >= 4)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: no
+
+---- f=1 ronda 3 ----
+Cocina envía NO a los cuatro nodos
+Bizantinos: ms-display-cocina
+N >= 3f+1: sí (4 >= 4)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: no
+
+---- f=2 ronda 1 ----
+Pedidos y cocina envían NO a todos
+Bizantinos: ms-pedidos, ms-display-cocina
+N >= 3f+1: no (4 >= 7)
+  api-gateway recibe gateway=SI menu=SI pedidos=NO cocina=NO -> NO
+  ms-menu recibe gateway=SI menu=SI pedidos=NO cocina=NO -> NO
+  ms-pedidos recibe gateway=SI menu=SI pedidos=NO cocina=NO -> NO
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=NO cocina=NO -> NO
+Decisión del coordinador: NO
+Honestos coinciden: sí
+Decisión correcta: no
+Inconsistencia entre nodos: no
+
+---- f=2 ronda 2 ----
+Pedidos y cocina envían votos contradictorios al gateway y a menú
+Bizantinos: ms-pedidos, ms-display-cocina
+N >= 3f+1: no (4 >= 7)
+  api-gateway recibe gateway=SI menu=SI pedidos=NO cocina=NO -> NO
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=NO cocina=SI -> SI
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+Decisión del coordinador: NO
+Honestos coinciden: no
+Decisión correcta: no
+Inconsistencia entre nodos: sí
+
+---- f=2 ronda 3 ----
+La equivocación no alcanza a separar a los nodos honestos
+Bizantinos: ms-pedidos, ms-display-cocina
+N >= 3f+1: no (4 >= 7)
+  api-gateway recibe gateway=SI menu=SI pedidos=SI cocina=NO -> SI
+  ms-menu recibe gateway=SI menu=SI pedidos=SI cocina=SI -> SI
+  ms-pedidos recibe gateway=SI menu=SI pedidos=NO cocina=NO -> NO
+  ms-display-cocina recibe gateway=SI menu=SI pedidos=NO cocina=SI -> SI
+Decisión del coordinador: SI
+Honestos coinciden: sí
+Decisión correcta: sí
+Inconsistencia entre nodos: sí
+
